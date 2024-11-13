@@ -36,7 +36,15 @@ where:
 
 ### Bar Plot of Attractions vs. Staff allocations using Linear Optimization
 For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
+
 ![attVSlinear500,5](https://github.com/user-attachments/assets/b3d0c7e2-039a-4ed6-8ac2-e7809feff510)
+
+### Some thoughts on Linear Optimization
+As can be seen from above, the two bar plots of attraction vs. wait time and attraction vs. staff allocation are very similar. 
+
+This gives us some interpretation of the solution generated from the linear Optimization model. It would make sense that an attraction that has a higher waiting time would need more staff allocated to it. This would result in a proportionate output where the staff allocations are proportionally equal to the waiting times for all the attractions. So, the output is trivial in a sense as it can already be derived just from looking at the first bar plot without the need for the Linear Optimization model.
+
+Linear Optimization may not always work. It sometimes fails to find a feasible solution. This gives us a need to find another approach that allows us to tackle the problem in not just a multi-faceted manner, but also more consistent in giving the user a satisfactory allocation.
 
 ## Greedy Heuristic
 Rather than viewing the problem as minimising the total deviation from the target allocation, we can instead view it more simply as minimising the wait times, if we assume that allocating 1 staff to an attraction would reduce the wait time. 
@@ -81,5 +89,14 @@ where:
 
 ### Bar Plot of Attractions vs. Staff allocations using Greedy Heuristic
 For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
+
 ![attVSgreedy500,5](https://github.com/user-attachments/assets/e1f7522a-7cbf-4acc-8b51-6ebf1c357a43)
 
+### Some thoughts on Greedy Heuristic
+The attraction vs. staff allocation bar plot looks less similar in terms of proportionality to the attraction vs. wait times bar plot.
+
+Since we are trying to minimise total wait time, it makes sense that the ride with the highest wait time would be prioritised to have more staff allocated to it. However, this time we allocate more in proportion to the rest of the rides. In a sense, it is slightly more uniform and less one-sided.
+
+This greedy approach is good as it would always give a feasible solution. However, one of its limitation is that it assumes the wait time will always decrease when more staff is allocated to a ride. This may or may not be necessarily true.
+
+## Comparing Both Models
