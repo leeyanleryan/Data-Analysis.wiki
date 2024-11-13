@@ -66,8 +66,11 @@ Using the previous adjusted wait time function, the total wait time after adjust
 
 $$\text{Total wait time} = \sum_{i=1}^n \text{(adjusted wait time)}_i$$
 
+$$= \sum_{i=1}^{n} w_i \times \text{(reduction factor)}^{x_i - m}$$
+
 ### Objective function
 Our objective is to minimise the total adjusted wait time. This can be represented as:
+
 $$\text{Minimize } \sum_{i=1}^{n} w_i \times \text{(reduction factor)}^{x_i - m}$$
 
 ### Constraints
