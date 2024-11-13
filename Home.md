@@ -42,21 +42,21 @@ We can view our new problem as a non-linear Optimization problem, but taking a g
 ### Wait time
 The wait time for each attraction $i$ after allocating $x_i$ staff can be represented as:
 
-$$\text{adjusted\_wait\_time}_i = w_i \times \text{reduction\_factor}^{x_i - m}$$
+$$\text{(adjusted wait time)}_i = w_i \times \text{(reduction factor)}^{x_i - m}$$
 
 where:
-- $\text{reduction\_factor}$: each additional staff reduces the wait time by a factor, if $w_i=100$ and $\text{reduction\_factor}=0.9$, then having 1 additional staff would mean $\text{adjusted\_wait\_time}_i=100*0.9^{6-5}=90$
+- $\text{(reduction factor)}$: each additional staff reduces the wait time by a factor, if $w_i=100$ and $\text{(reduction factor)}=0.9$, then having 1 additional staff would mean $\text{(adjusted wait time)}_i=100*0.9^{6-5}=90$
 - $w_i$: wait time for attraction $i$
 - $m$: the minimum number of staff to be allocated per ride
 
 ### Total wait time
 Using the previous adjusted wait time function, the total wait time after adjustment can be represented as:
 
-$$\text{Total wait time} = \sum_{i=1}^n \text{adjusted_wait_time}_i = \sum_{i=1}^{n} w_i \times \text{reduction_factor}^{x_i - m}$$
+$$\text{Total wait time} = \sum_{i=1}^n \text{(adjusted wait time)}_i = \sum_{i=1}^{n} w_i \times \text{(reduction factor)}^{x_i - m}$$
 
 ### Objective function
 Our objective is to minimise the total adjusted wait time. This can be represented as:
-$$\text{Minimize } \sum_{i=1}^{n} w_i \times \text{reduction_factor}^{x_i - m}$$
+$$\text{Minimize } \sum_{i=1}^{n} w_i \times \text{(reduction factor)}^{x_i - m}$$
 
 ### Constraints
 Constraint 1: the sum of staff allocations across all attractions should not exceed the total number of staff available. This can be represented as:
