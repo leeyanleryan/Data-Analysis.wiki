@@ -52,11 +52,11 @@ where:
 ### Total wait time
 Using the previous adjusted wait time function, the total wait time after adjustment can be represented as:
 
-$$\text{Total wait time} = \sum_{i=1}^n \text{adjusted\_wait\_time}_i = \sum_{i=1}^{n} w_i \times \text{reduction\_factor}^{x_i - m}$$
+$$\text{Total wait time} = \sum_{i=1}^n \text{adjusted_wait_time}_i = \sum_{i=1}^{n} w_i \times \text{reduction_factor}^{x_i - m}$$
 
 ### Objective function
 Our objective is to minimise the total adjusted wait time. This can be represented as:
-$$\text{Minimize } \sum_{i=1}^{n} w_i \times \text{reduction\_factor}^{x_i - m}$$
+$$\text{Minimize } \sum_{i=1}^{n} w_i \times \text{reduction_factor}^{x_i - m}$$
 
 ### Constraints
 Constraint 1: the sum of staff allocations across all attractions should not exceed the total number of staff available. This can be represented as:
