@@ -34,6 +34,10 @@ where:
 - $x_i$: the number of staff allocated to attraction $i$
 - $d_i$: the devation of the staff allocated from the target staff allocated for attraction $i$
 
+### Bar Plot of Attractions vs. Staff allocations using Linear Optimization
+For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
+![attVSlinear500,5](https://github.com/user-attachments/assets/b3d0c7e2-039a-4ed6-8ac2-e7809feff510)
+
 ## Greedy Heuristic
 Rather than viewing the problem as minimising the total deviation from the target allocation, we can instead view it more simply as minimising the wait times, if we assume that allocating 1 staff to an attraction would reduce the wait time. 
 
@@ -74,3 +78,8 @@ $$x_i \geqslant m \quad \forall i \in {1,2,...,n}$$
 where:
 - $x_i$: the number of staff allocated to attraction $i$
 - $m$: the minimum number of staff to be allocated per ride
+
+### Bar Plot of Attractions vs. Staff allocations using Greedy Heuristic
+For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
+![attVSgreedy500,5](https://github.com/user-attachments/assets/e1f7522a-7cbf-4acc-8b51-6ebf1c357a43)
+
