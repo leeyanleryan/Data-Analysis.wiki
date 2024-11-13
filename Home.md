@@ -100,6 +100,59 @@ Since we are trying to minimise total wait time, it makes sense that the ride wi
 This greedy approach is good as it would always give a feasible solution. However, one of its limitation is that it assumes the wait time will always decrease when more staff is allocated to a ride. This may or may not be necessarily true.
 
 ## Comparing Both Models
-The bar plot below compares the differences in optimal staff allocation distribution using both models, in the case of 500 total staff and 5 minimum staff per attraction
+Now that we have two models that can optimize staff allocation, we need a way to decide the better model.
+
+### Visualisations
+The bar plot below compares the differences in optimal staff allocation distribution using both models, in the case of 500 total staff and 5 minimum staff per attraction.
 
 ![image](https://github.com/user-attachments/assets/552ac358-3198-42a3-a625-43fa68f46a78)
+
+The bar plot below compares the differences in optimal staff allocation distribution using both models, in the case of 60 total staff and 1 minimum staff per attraction.
+
+![image](https://github.com/user-attachments/assets/15ce6a40-5463-4bf5-a3a1-e133b36b102f)
+
+### Important key findings for both models
+We shall make a line plot. This line plot will consist of two lines, one for Linear Optimization, one for Greedy Heuristic. The y-axis will be the number of staff allocated to the attraction with the highest wait time. The x-axis will be the total number of staff to be used for allocation. We will be assuming each attraction requires 1 staff to be allocated. Thus, our lowest total staff allocated will be exactly the number of allocations, and will go up to a high number like 500.
+
+We see that Linear Optimization has a linear increase. This could be attributed to the way the objective function and constraints are set up in the Linear Optimization. It is trying to minimise the deviation from the target allocation, and the target allocation according to it seems to be proportionate to the attraction vs. wait times bar plot. This means as there are more total staff, it will just allocate more and more proportionately, maintaining the distribution, so the increase is linear. 
+
+We also see that Greedy Heuristic has a logarithmic increase. This could be attributed to the way the way the total wait time is being decreased, which is an exponential decrease. For every 1 staff allocated, the wait time for that attraction is multiplied by 0.95, or any other factor that we can choose. The exponential decrease in wait time might explain the logarithmic increase in allocation to the attraction with highest forecasted wait time.
+
+![image](https://github.com/user-attachments/assets/8a85796b-5f35-45d4-92ea-615ee8e6c39b)
+
+### Intersections in staff allocation
+We see that there are two intersections, where both models allocated the same number of staff to the attraction with the highest wait time. This gives us an incentive to generate a bar plot for one of the intersections to see what the distributions of the two models would look like.
+
+![image](https://github.com/user-attachments/assets/71cf155a-c69e-4f82-bff7-7106ffb01867)
+
+We pick a total staff at random to do visual comparison. Generally, Linear Optimization follows the distribution of attraction vs wait times. more closely. This is likely attributed to the objective function, which minimises deviation from the target allocation, and it follows the distribution more proportionately.
+
+![image](https://github.com/user-attachments/assets/045f02fb-b228-45b8-b215-a02cad53fc3e)
+
+### Diving more into Greedy Heuristic
+We are looking into how reduction factor can affect the allocation of Greedy Heuristic, mainly the allocation to the attraction with highest wait time. We consider the reduction factors 0.90, 0.91, ..., 0.98, 0.99. As seen below, the higher the reduction factor, the more staff allocated to the attraction with highest wait time.
+
+We can stick to using 0.95 as our reduction factor since it offers a balanced amount of staff allocation, not too high, not too low. It is not wise to put too many staff into one attraction as they may not be able to contribute much when there's already a lot of staff present, so it is better to allocate them to other attractions.
+
+![image](https://github.com/user-attachments/assets/a3f97461-b0ed-48d8-9dd0-0516383553b5)
+
+### Miscellaneous Analysis
+Comparing time taken for Linear Optimization to find a solution vs time taken for Greedy Heuristic to find a solution. Since they are both relatively quick, taking milliseconds to run, this comparison is rather trivial.
+
+![image](https://github.com/user-attachments/assets/50c20cc6-765e-4dee-860b-bf313ab6d59a)
+
+## Deciding which allocation to use
+We will choose the model that allocates more to the attraction with highest forecasted wait time. We do so as it not only makes the most sense, but the relevant model follows more closely to the distribution of the bar plot in the attraction vs. wait times. This decision is done inside the choose_allocation function that picks the better allocation, showing the number of staff allocation per attraction, and shows the bar plot showing the allocation comparison.
+
+Additionally, there are multiple intersections where both models allocate the same number of staff to the attraction with the highest wait time. At that point, Linear Optimization follows the distribution of attraction vs. wait times more closely, so we will be choosing Linear Optimization over Greedy Heuristic when the allocations to the attraction with the highest wait times are tied.
+
+The caveat is that sometimes, a more uniform distribution can be better, where the staff allocation is not all focused on the attraction with the highest wait time, but also consider the rest of the attractions. This is why the choice given by the model is likely one with good reasoning, but it ultimately depends on the user who decides the allocation. Having two different allocations means that the user can choose to pick the one not recommended by our model, should they see it being more fit to handle the guests waiting.
+
+### Usage
+The user is able to pick a certain day within the forecasted wait times. They can then change the total number of staff to handle the attractions. They also can change the minimum number staff that is required per attraction. The reduction factor for Greedy Heuristic is defaulted to be 0.95, but the user can also change it if needed. They can choose to save the plot as a .png image.
+
+The code will check the min staff per attraction, ensuring it is logical. It gets the optimal allocations of Linear Optimization and Greedy Heuristic, decides the optimal allocation and shows it immediately at the top. It also shows the number of staff to be allocated per attraction, sorted by attraction name in increasing order, allowing the user to allocate easily. It will also show the visual comparison of allocation using bar plot below.
+
+![image](https://github.com/user-attachments/assets/128d8177-ea65-46b4-bef7-226bf9b2237a)
+
+![image](https://github.com/user-attachments/assets/44cba057-40da-4bce-87a2-f20851f3abf5)
