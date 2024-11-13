@@ -37,7 +37,7 @@ where:
 ### Bar Plot of Attractions vs. Staff allocations using Linear Optimization
 For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
 
-![attVSlinear500,5](https://github.com/user-attachments/assets/b3d0c7e2-039a-4ed6-8ac2-e7809feff510)
+![image](https://github.com/user-attachments/assets/78f1987f-f7a2-4a99-8a93-3f5abc8caa2c)
 
 ### Some thoughts on Linear Optimization
 As can be seen from above, the two bar plots of attraction vs. wait time and attraction vs. staff allocation are very similar. 
@@ -90,7 +90,7 @@ where:
 ### Bar Plot of Attractions vs. Staff allocations using Greedy Heuristic
 For this bar plot, we assume 500 total staff, and 5 minimum staff per attraction.
 
-![attVSgreedy500,5](https://github.com/user-attachments/assets/e1f7522a-7cbf-4acc-8b51-6ebf1c357a43)
+![image](https://github.com/user-attachments/assets/c46f0f7e-e1c9-443d-940f-d48228ac6fc1)
 
 ### Some thoughts on Greedy Heuristic
 The attraction vs. staff allocation bar plot looks less similar in terms of proportionality to the attraction vs. wait times bar plot.
@@ -100,3 +100,6 @@ Since we are trying to minimise total wait time, it makes sense that the ride wi
 This greedy approach is good as it would always give a feasible solution. However, one of its limitation is that it assumes the wait time will always decrease when more staff is allocated to a ride. This may or may not be necessarily true.
 
 ## Comparing Both Models
+The bar plot below compares the differences in optimal staff allocation distribution using both models, in the case of 500 total staff and 5 minimum staff per attraction
+
+![image](https://github.com/user-attachments/assets/552ac358-3198-42a3-a625-43fa68f46a78)
