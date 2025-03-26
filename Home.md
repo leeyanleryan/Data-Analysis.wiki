@@ -1,3 +1,27 @@
+# Question 3
+How can we better allocate resources (staff, capacity) across different attractions and services to meet varying demand?
+- Develop a model to optimize resource allocation across the venue.
+- Incorporate factors such as peak hours, special events, and seasonal variations
+
+## Point 1
+The resources for this question will be the total number of staff. For attractions that require a longer wait time, we allocate more resources (staff) to that attraction. More staff means they can perform shifts, work faster in processing guests, and cater to those waiting in the queue like providing snacks or drinks. This could potentially shorten wait time, but mainly increase guest satisfaction and revenue, which aligns with the business objectives.
+
+### Modelling
+The "model" in this case is not a typical machine learning model as they are mainly used for predictions, but our problem deals with Optimization. We instead use Linear Optimization, as we want to optimise an objective given resource limitations. We will also consider a greedy approach to minimise wait time. Since there are 2 models, we will choose the model that allocates more staff to the attraction that has the highest wait time.
+
+The good thing about greedy heuristic is that it always finds a feasible solution. It does so by iteratively reducing the wait time of the attraction with the longest wait time. However, the limitation of linear optimization is that it may fail to find feasible solutions sometimes. This doesn't mean that the linear optimization's solution is automatically better, but it allows the stakeholder to compare between the two allocations.
+
+## Point 2
+We will be making use of the predictions of guest flow and demand from Subgroup B Question 1 to optimize staff allocation for a certain day. The predictions incorporated factors like special events, seasonal variations and wait times from the previous day. This fits the needs of the requirements for point 2, excluding peak hours.
+
+### Factors
+The predicted wait times is able to factor in most of the necessary factors like special events and seasonal variations, except for peak hours. Since we are utilising all staff that has been allocated to rides, like if 500 staff were allocated to handling rides, then all 500 of them will be allocated, instead of 250 or a lower number. It is therefore safe to assume that peak hours has been accounted for in our optimal allocation.
+
+### Bar plot of Attractions vs. Forecasted Wait Time
+This allows us to see which rides have been forecasted to have higher wait times. It is most logical to allocate more staff to attractions that have a higher forecasted wait time. In our model, the optimal allocation may at times follow the distribution of this bar plot.
+
+![image](https://github.com/user-attachments/assets/394709ae-a0e5-4da0-99dc-8333fc578b99)
+
 ## Linear Optimization
 Linear Optimization is a mathematical model that aims to achieve a feasible solution (either maximum or minimum) where the objective function and constraints can be represented by linear relationships.
 
